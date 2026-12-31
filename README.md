@@ -1,50 +1,21 @@
-# Lizard Live Trainer
+# Lizard Live Trainer — v2 UI prototype
 
-A private, static browser app for practicing live cash-game decisions. No backend, account, analytics, or network requests are required. Open `index.html` locally or publish the folder to GitHub Pages.
+A private-use browser prototype for live cash-game decision training. Open `index.html` in a modern browser.
 
-## Deploy to GitHub Pages
-1. Create a private GitHub repository.
-2. Upload `index.html`, `README.md`, and `scenario-pack-example.json` to the repository root.
-3. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. Open the Pages URL GitHub provides.
+## v2 interface changes
+- Nine-handed is the default table size; Training Controls offers 2–9 handed.
+- Poker-table-first layout inspired by the supplied Poker Bankroll Tracker replay screenshots, with seat bubbles, hole cards, board, pot, and compact action recap.
+- Opponent type emoji appears in each seat avatar. Tap an opponent seat to open its profile and the scenario's stated range for the line.
+- Session stats, scenario filters, stakes, stack depth, and import controls are below the hand.
+- Range reference is collapsed by default.
 
-## Importing scenario packs
-Use the Import scenario pack control in the app. JSON format:
+## Current limitations — important
+This is still a UI prototype with six hand-authored, one-decision scenarios. It does not yet implement a full street-by-street branching betting engine, live chip movement, accurate per-player contribution accounting, showdown resolution, dynamic range filtering, or solver-backed grades. The street label and board reflect the decision point authored for each scenario; the disabled timeline is a visual scaffold, not a replay engine. Table-size selection changes the display context but does not yet generate new scenario action histories for that player count. Stakes and stack-depth controls are also display controls only.
 
-```json
-{
-  "version": 1,
-  "scenarios": [
-    {
-      "id": "CUSTOM01",
-      "title": "Example decision",
-      "category": "Multiway",
-      "stakes": "1/2",
-      "depth": 150,
-      "hero": "A♠ K♠",
-      "pos": "BTN",
-      "pot": 42,
-      "eff": 300,
-      "board": "K♦ 9♠ 4♠",
-      "players": [["UTG", "TAG regular", "$300"], ["BTN", "Hero", "$300"]],
-      "profile": "Opponent description and tendencies.",
-      "history": ["UTG opens to $12", "BTN calls $12", "Flop K♦ 9♠ 4♠", "UTG checks"],
-      "question": "What should Hero do?",
-      "villainRange": "77+, AQs+, KQs, AQo+",
-      "review": "Explain the key strategic concepts.",
-      "choices": [["Check", 2, "Reasoning for this action."], ["Bet $15", 3, "Why this is best."], ["Bet $30", 1, "Why this is inferior."], ["Bet $60", 0, "Why this is a mistake."]]
-    }
-  ]
-}
-```
+Grades and coaching are hand-authored, not solver outputs. Do not treat range text as a precise combo enumeration or equity calculation.
 
-Each choice is `[action label, grade, explanation]`; grades are 0 (mistake), 1 (inferior/questionable), 2 (good/acceptable), 3 (best). Keep labels to the action and sizing only; explanations appear after selection.
+## Importing scenarios
+Use the existing `scenario-pack-example.json` as a starting point. Each scenario needs `id`, `players`, `history`, and `choices`. Existing fields are retained by the importer.
 
-## Important limitations in this first build
-- The current library contains a small starter set of authored scenarios, not hundreds of validated hands.
-- Grades and explanations are authored coaching judgments, not live solver calculations.
-- Range grid currently displays available combo estimates for hand classes, not a range-filtered equity calculator. Villain range text is shown separately.
-- Stakes and stack selectors are presentation controls in this build; they do not rescale the underlying hand history.
-- This version presents one decision per authored scenario. Full street-by-street branching, true card/deck validation, side-pot accounting, range-vs-hand equity enumeration, and solver-backed EV are planned engine work.
-
-The purpose of this first version is to establish the interface, action-history format, importable hand packs, and grading presentation without pretending that unimplemented calculations are already accurate.
+## Next engineering milestone
+Build a validated hand-state engine: legal action order, chip contributions and pot sizes, 52-card deck, hand evaluator, street transitions, branchable decisions, exact card blockers and combos, and explicit showdown. Add multi-street scenarios only after every action sequence and pot calculation passes validation.
