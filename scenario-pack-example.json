@@ -1,0 +1,155 @@
+{
+  "version": 3,
+  "scenarios": [
+    {
+      "id": "CUSTOM-AK-VALUE",
+      "title": "BTN on an ace-high flop",
+      "category": "Single-raised",
+      "depth": 150,
+      "hero": "BTN",
+      "cards": [
+        "Ac",
+        "Kd"
+      ],
+      "board": [
+        "Ad",
+        "7c",
+        "2s",
+        "4h",
+        "9c"
+      ],
+      "villains": {
+        "BB": {
+          "type": "Calling station",
+          "cards": [
+            "Ah",
+            "8d"
+          ],
+          "range": "22-JJ, A2s-AQs, K2s-KQs, Q5s-QJs, J7s-JTs, T7s-T9s, 96s-98s, 85s-87s, 75s-76s, 64s-65s, 54s, A2o-AJo, K9o-KQo, Q9o-QJo, J9o-JTo, T8o-T9o, 98o, 87o",
+          "read": "Calls too wide with pairs and draws; rarely raises as a bluff."
+        }
+      },
+      "prefix": [
+        [
+          "Preflop",
+          "BTN",
+          "raise",
+          12
+        ],
+        [
+          "Preflop",
+          "BB",
+          "call"
+        ],
+        [
+          "Flop",
+          "BB",
+          "check"
+        ]
+      ],
+      "start": "Flop",
+      "plans": {
+        "Flop": {
+          "BB": {
+            "callTo": 35
+          }
+        },
+        "Turn": {
+          "BB": {
+            "callTo": 80
+          }
+        },
+        "River": {
+          "BB": {
+            "callTo": 130
+          }
+        }
+      },
+      "coach": {
+        "Flop": {
+          "note": "Top pair top kicker, loose station in BB. Get value from weaker aces, pairs and curiosity calls.",
+          "ratings": [
+            {
+              "kind": "bet",
+              "grade": 3,
+              "why": "Value bet with a moderate sizing.",
+              "pctMin": 0.33,
+              "pctMax": 0.72
+            },
+            {
+              "kind": "bet",
+              "grade": 2,
+              "why": "Value is correct, but check whether the size is efficient."
+            },
+            {
+              "kind": "check",
+              "grade": 1,
+              "why": "Unnecessarily gives up value."
+            }
+          ],
+          "unopened": true,
+          "opponents": 1,
+          "suggest": [
+            10,
+            15
+          ]
+        },
+        "Turn": {
+          "note": "Blank turn; the station still has many worse Ax. Aim for roughly 66% pot.",
+          "ratings": [
+            {
+              "kind": "bet",
+              "grade": 3,
+              "why": "Continue value betting.",
+              "pctMin": 0.53,
+              "pctMax": 0.78
+            },
+            {
+              "kind": "bet",
+              "grade": 2,
+              "why": "A value bet is good; sizing is less efficient."
+            },
+            {
+              "kind": "check",
+              "grade": 1,
+              "why": "Misses value versus a wide calling range."
+            }
+          ],
+          "unopened": true,
+          "opponents": 1,
+          "suggest": [
+            30
+          ]
+        },
+        "River": {
+          "note": "Most rivers still permit a third value bet. Here 9c changes some two-pair combos, but weaker Ax remains.",
+          "ratings": [
+            {
+              "kind": "bet",
+              "grade": 3,
+              "why": "Extract a third street from weaker Ax.",
+              "pctMin": 0.42,
+              "pctMax": 0.78
+            },
+            {
+              "kind": "bet",
+              "grade": 2,
+              "why": "Still value; consider whether worse aces call that size."
+            },
+            {
+              "kind": "check",
+              "grade": 1,
+              "why": "Too cautious against a station on this runout."
+            }
+          ],
+          "unopened": true,
+          "opponents": 1,
+          "suggest": [
+            65
+          ]
+        }
+      },
+      "short": true
+    }
+  ]
+}

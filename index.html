@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lizard Live Trainer</title>
+<link rel="stylesheet" href="style.css"><script src="engine.js" defer></script><script src="scenarios.js" defer></script><script src="app.js" defer></script></head>
+<body><header><div class="brand"><span class="logo">L</span><div><h1>Lizard Live Trainer</h1><div class="sub">Live cash training</div></div></div><span class="version">V3</span></header>
+<main>
+<section class="hand-head"><div><div class="eyebrow" id="game"></div><h2 id="title"></h2></div><button class="secondary" id="newTop">New hand</button></section>
+<section class="table-shell" aria-label="Poker table">
+<div class="table" id="table"><div class="felt"></div><div id="seats"></div><div id="chips"></div><div class="table-center"><div class="pot" id="pot"></div><div class="board" id="board"></div><div class="street" id="street"></div></div></div>
+<div class="table-footer"><span id="status"></span><span id="details"></span></div>
+</section>
+<section class="recap panel"><h3>Action recap</h3><div class="history" id="history" aria-live="polite"></div></section>
+<section class="panel decision"><div class="decision-head"><h3 id="question">Your action</h3><span class="muted" id="price"></span></div><div id="choices" class="choices"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div class="actions"><button class="primary hidden" id="continue">Continue hand</button><button id="replay" class="secondary">Replay hand</button></div></section>
+<div class="controls">
+<section class="panel"><h3>Training controls</h3><div class="control-grid">
+<label>Scenario<select id="filter"><option value="all">All scenarios</option><option>Multiway</option><option>Single-raised</option><option>3-bet pot</option><option>Limped pot</option><option>Squeeze</option><option>Turn / river</option></select></label>
+<label>Table size<select id="size"><option value="9">9-handed</option><option value="8">8-handed</option><option value="7">7-handed</option><option value="6">6-handed</option><option value="5">5-handed</option><option value="4">4-handed</option><option value="3">3-handed</option><option value="2">Heads-up</option></select></label>
+<label>Stakes<select id="stakes"><option value="1,2">$1/$2</option><option value="1,3">$1/$3</option><option value="2,5">$2/$5</option><option value="5,10">$5/$10</option></select></label>
+<label>Stack depth<select id="depth"><option value="all">As designed (all)</option><option value="100">100 BB</option><option value="150">150 BB</option><option value="200">200 BB</option><option value="300">300 BB</option><option value="400">400 BB</option><option value="500">500 BB</option></select></label>
+<label class="full">Starting street<select id="start"><option value="all">All streets</option><option>Preflop</option><option>Flop</option><option>Turn</option><option>River</option></select></label></div>
+<div class="actions"><button id="next" class="primary">Deal hand</button><label class="file-button">Import pack<input type="file" id="pack" accept=".json,application/json"></label></div><p id="importstatus" class="muted"></p><p class="muted" id="availability"></p></section>
+<section class="panel"><h3>Session stats</h3><div class="stats"><div><b id="played">0</b><span>Decisions</span></div><div><b id="score">—</b><span>Graded score</span></div><div><b id="leaks">0</b><span>Mistakes</span></div></div><p class="muted" id="ungraded"></p><div class="actions"><button class="secondary" id="reset">Reset stats</button></div><p class="muted">Coaching is authored and conditional, not solver-certified. Some alternate branches are ungraded. Pots shown before rake.</p></section>
+</div></main>
+<dialog id="profile"><div class="dialog-head"><div><h2 id="profileTitle"></h2><div class="muted" id="profileType"></div></div><button id="closeProfile" class="secondary" aria-label="Close profile">✕</button></div><p id="profileRead"></p><div id="rangeContent"></div></dialog>
+</body></html>
